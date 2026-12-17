@@ -17,10 +17,6 @@ export class MenubarComponent {
       {
           label: 'Início',
           command: () => this.scroller.scrollToPosition([0,0])
-      }, 
-      {
-          label: 'Quem sou?',
-          command: () => this.onScrollToAnchor("whoami")
       },
       {
           label: 'Informações',

@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "rgpsi-d5293",
     "public": "dist/browser",
     "rewrites": [
       {
