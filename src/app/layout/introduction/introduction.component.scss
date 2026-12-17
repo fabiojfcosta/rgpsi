@@ -52,8 +52,24 @@
     margin-top: 1rem;
   }
 
+  .welcome {
+    max-width: 40rem;
+    margin-top: 2rem;
+
+    p {
+      text-align: center;
+      margin: 0 0 0.75rem 0;
+    }
+
+    .welcome-title {
+      font-size: 1.4rem;
+      font-style: italic;
+      font-weight: 600;
+    }
+  }
+
   .cta {
-    margin-top: 1.75rem;
+    margin-top: 1rem;
   }
 
   $breakpoint-tablet: 1367px;

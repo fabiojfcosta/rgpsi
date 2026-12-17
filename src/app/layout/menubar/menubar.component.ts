@@ -1,8 +1,14 @@
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, HostListener, Inject, PLATFORM_ID } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { ViewportScroller, isPlatformBrowser } from '@angular/common';
 
-const BOOKING_FORM_URL = 'https://forms.gle/RaHKvqjysMtBReD8A';
+export const BOOKING_FORM_URL = 'https://forms.gle/RaHKvqjysMtBReD8A';
+
+interface NavLink {
+  label: string;
+  /** Element id to scroll to; null scrolls to the top of the page. */
+  anchor: string | null;
+}
 
 @Component({
   selector: 'app-menubar',
@@ -10,31 +16,22 @@ const BOOKING_FORM_URL = 'https://forms.gle/RaHKvqjysMtBReD8A';
   styleUrl: './menubar.component.scss'
 })
 export class MenubarComponent {
+  /** Single list of sections, used by both the desktop and the phone menu. */
+  public readonly links: NavLink[] = [
+    { label: 'Início', anchor: null },
+    { label: 'Abordagem', anchor: 'approach' },
+    { label: 'Informações', anchor: 'info' },
+    { label: 'Condições', anchor: 'payment' },
+    { label: 'Formação', anchor: 'studies' },
+    { label: 'Contactos', anchor: 'contacts' }
+  ];
+
+  /** Desktop tab menu. */
   public readonly items: MenuItem[] = [
-    {
-      label: 'Início',
-      command: () => this.scrollToTop()
-    },
-    {
-      label: 'Abordagem',
-      command: () => this.onScrollToAnchor('approach')
-    },
-    {
-      label: 'Informações',
-      command: () => this.onScrollToAnchor('info')
-    },
-    {
-      label: 'Condições',
-      command: () => this.onScrollToAnchor('payment')
-    },
-    {
-      label: 'Formação',
-      command: () => this.onScrollToAnchor('studies')
-    },
-    {
-      label: 'Contactos',
-      command: () => this.onScrollToAnchor('contacts')
-    },
+    ...this.links.map(link => ({
+      label: link.label,
+      command: () => this.goTo(link)
+    })),
     {
       label: 'Agende uma consulta',
       style: { 'margin-left': 'auto' },
@@ -43,23 +40,10 @@ export class MenubarComponent {
     }
   ];
 
-  public readonly itemsResponsive: MenuItem[] = [
-    {
-      label: 'Início',
-      style: { 'padding': '2px' },
-      command: () => this.scrollToTop()
-    },
-    {
-      label: 'Contactos',
-      command: () => this.onScrollToAnchor('contacts')
-    },
-    {
-      label: 'Agendar',
-      style: { 'margin-left': 'auto' },
-      icon: 'pi pi-calendar-clock',
-      command: () => this.openBookingForm()
-    }
-  ];
+  public readonly bookingUrl = BOOKING_FORM_URL;
+
+  /** Whether the phone dropdown menu is open. */
+  public menuOpen = false;
 
   constructor(
     private readonly scroller: ViewportScroller,
@@ -69,12 +53,22 @@ export class MenubarComponent {
     this.scroller.setOffset([0, 70]);
   }
 
-  scrollToTop(): void {
-    this.scroller.scrollToPosition([0, 0]);
+  goTo(link: NavLink): void {
+    this.menuOpen = false;
+    if (link.anchor) {
+      this.scroller.scrollToAnchor(link.anchor);
+    } else {
+      this.scroller.scrollToPosition([0, 0]);
+    }
   }
 
-  onScrollToAnchor(id: string): void {
-    this.scroller.scrollToAnchor(id);
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  @HostListener('document:keydown.escape')
+  closeMenu(): void {
+    this.menuOpen = false;
   }
 
   openBookingForm(): void {

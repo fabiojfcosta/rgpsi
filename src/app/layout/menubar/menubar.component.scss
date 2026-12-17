@@ -6,13 +6,9 @@
 }
 
 :host ::ng-deep .p-tabmenu .p-tabmenu-nav .p-tabmenuitem.p-highlight .p-menuitem-link {
-    background-color: rgb(255, 255, 255);
-    border-color: rgb(163, 89, 89);
-    border-top-color: rgb(163, 89, 89);
-    border-right-color: rgb(163, 89, 89);
-    border-bottom-color: rgb(163, 89, 89);
-    border-left-color: rgb(163, 89, 89);
-    color: rgb(163, 89, 89);
+    background-color: var(--rg-white);
+    border-color: var(--rg-brown);
+    color: var(--rg-brown);
 }
 
 /* Replace the theme's grey underline with the site beige */
@@ -27,18 +23,121 @@
     color: var(--rg-brown);
 }
 
+/* ---------- Phone menu ---------- */
+
+button {
+    font: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+}
+
+.mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 58px;
+    padding: 0 0.5rem 0 1rem;
+    background-color: var(--rg-white);
+    border-bottom: 2px solid var(--rg-beige);
+}
+
+/* Butterfly "home" button */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+
+    img {
+        height: 40px;
+        width: auto;
+    }
+}
+
+.mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.mobile-cta {
+    padding: 0.4rem 1rem;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--rg-brown);
+
+    i {
+        font-size: 1.35rem;
+    }
+}
+
+/* Dropdown: slides open under the bar */
+.mobile-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background-color: var(--rg-white);
+    box-shadow: 0 8px 16px rgba(63, 48, 43, 0.08);
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height 0.25s ease, visibility 0.25s;
+
+    &.open {
+        max-height: 30rem;
+        visibility: visible;
+    }
+
+    li + li {
+        border-top: 1px solid var(--rg-beige);
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        padding: 0.85rem 1.25rem;
+        text-align: left;
+        font-size: 1.15rem;
+        color: var(--rg-brown);
+    }
+
+    button:active {
+        background-color: var(--rg-beige);
+    }
+}
+
+/* Very narrow phones: shrink the name so nothing gets squashed */
+@media (max-width: 360px) {
+    .mobile-cta {
+        padding: 0.4rem 0.75rem;
+    }
+}
+
+/* ---------- Which menu to show ---------- */
+
 $breakpoint: 992px;
-@media (min-width: $breakpoint) {
+@media (min-width: $breakpoint + 1) {
     .navbar-responsive {
-        visibility: hidden;
         display: none;
-      }
+    }
 }
 
 @media (max-width: $breakpoint) {
     .navbar-full {
-        visibility: hidden;
         display: none;
-      }
-
+    }
 }

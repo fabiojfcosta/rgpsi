@@ -1,9 +1,33 @@
-<div class = "navbar navbar-full">
-    <p-tabMenu [model]="items" >
+<div class="navbar navbar-full">
+    <p-tabMenu [model]="items">
     </p-tabMenu>
 </div>
 
-<div class = "navbar navbar-responsive">
-    <p-tabMenu [model]="itemsResponsive" >
-    </p-tabMenu>
-</div>
+<nav class="navbar navbar-responsive" aria-label="Menu principal">
+    <div class="mobile-bar">
+        <button type="button" class="brand" aria-label="Início" (click)="goTo(links[0])">
+            <img src="/assets/butterfly-menu.webp" alt="" width="40" height="40" />
+        </button>
+
+        <div class="mobile-actions">
+            <a class="rg-button mobile-cta" [href]="bookingUrl" target="_blank" rel="noopener noreferrer">
+                <i class="pi pi-calendar-clock" aria-hidden="true"></i> Agendar
+            </a>
+            <button type="button" class="menu-toggle"
+                    [attr.aria-expanded]="menuOpen"
+                    aria-controls="mobile-menu"
+                    [attr.aria-label]="menuOpen ? 'Fechar menu' : 'Abrir menu'"
+                    (click)="toggleMenu()">
+                <i class="pi" [class.pi-bars]="!menuOpen" [class.pi-times]="menuOpen" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+    <ul id="mobile-menu" class="mobile-menu" [class.open]="menuOpen">
+        @for (link of links; track link.label) {
+            <li>
+                <button type="button" [attr.tabindex]="menuOpen ? 0 : -1" (click)="goTo(link)">{{ link.label }}</button>
+            </li>
+        }
+    </ul>
+</nav>
