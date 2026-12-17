@@ -1,49 +1,32 @@
-
-
 .contact-info {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 2.25rem;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.3rem;
+
+  i {
+    font-size: 1.1rem;
+    color: var(--rg-brown);
   }
-  
+}
+
+$breakpoint-phone: 600px;
+@media (max-width: $breakpoint-phone) {
+  .contact-info {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 auto;
+  }
+
   .contact-item {
-    display: flex;
-    align-items: center;
+    font-size: 1.15rem;
   }
-  
-  .contact-detail {
-    font-size: 1.35rem;
-    margin-left: 10px;
-  }
-
-  i{
-     margin-top:2.5px;
-  }
-
-  $breakpoint-tablet: 1200px;
-  @media (max-width: $breakpoint-tablet) {
-
-        .contact-item {
-          margin-right: 10.5px;
-        }
-
-        .contact-detail {
-          margin-left:5.5px;
-        }
-
-        a {
-          font-size: 15px!important;
-        }
-
-        .contact-info{
-          gap:0px!important;
-        }
-
-        i {
-          position:relative;
-          top: 2.5px;
-        }
-
-      
-  }
+}

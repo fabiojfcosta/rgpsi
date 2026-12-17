@@ -1,10 +1,16 @@
 
 .info-footer-container{
-    background-color: #E1D9D1;
+    background-color: var(--rg-beige);
 }
 
 .member-text{
     font-weight: 500;
+    text-align: center;
+    margin: 0;
+}
+
+.registration {
+    margin-top: 0.25rem;
 }
 
 .image-text-section {

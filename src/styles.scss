@@ -1,6 +1,15 @@
 /* You can add global styles to this file, and also import other style files */
 @import "primeicons/primeicons.css";
 
+/* Site palette: white, brown and one beige */
+:root {
+    --rg-white: #ffffff;
+    --rg-beige: #E1D9D1;
+    --rg-brown: rgb(163, 89, 89);
+    --rg-brown-dark: rgb(107, 48, 48);
+    --rg-text: #3f302b; /* very dark brown for body text */
+}
+
 html, body, body .p-component {
     font-family: "EB Garamond", serif;
     font-optical-sizing: auto;
@@ -9,8 +18,8 @@ html, body, body .p-component {
 
 
 body {
-    background: var(--surface-ground);
-    color: var(--text-color);
+    background: var(--rg-white);
+    color: var(--rg-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin:0;
@@ -23,6 +32,20 @@ html {
 
 h1 {
     font-size: 2.5rem;
+}
+
+/* Section titles are <h2> (only one <h1> per page, for SEO) but keep the original <h1> look */
+.rg-section-title {
+    font-size: 2.5rem;
+    margin-block: 0.67em;
+    text-align: center;
+    text-wrap: balance;
+}
+
+/* Sub-headings are <h3> but keep the original <h2> look */
+.rg-subtitle {
+    font-size: 1.5em;
+    margin-block: 0.83em;
 }
   
   p {
@@ -49,10 +72,42 @@ h1 {
     justify-content: center;
     align-items: center;
     text-align: left;
+    /* comfortable line length on wide screens, without big side margins */
+    max-width: 62rem;
+  }
+
+  .rg-info-container > * {
+    width: 100%;
+  }
+
+  /* Full-width tinted background used to alternate sections */
+  .rg-band {
+    display: block;
+    background-color: var(--rg-beige);
+  }
+
+  /* Main call-to-action button ("Agendar consulta") */
+  .rg-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 999px;
+    background-color: var(--rg-brown);
+    color: var(--rg-white);
+    font-size: 1.15rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+  }
+
+  .rg-button:hover,
+  .rg-button:focus-visible {
+    background-color: var(--rg-brown-dark);
+    color: var(--rg-white);
   }
 
   a{
-    color:rgb(163, 89, 89);
+    color: var(--rg-brown);
     font-family: "EB Garamond", serif;
     font-optical-sizing: auto;
     font-style: normal;
@@ -60,7 +115,7 @@ h1 {
   }
 
   a:hover {
-    color:rgb(107, 48, 48);
+    color: var(--rg-brown-dark);
   }
 
   $breakpoint-tablet: 1024px;
@@ -70,3 +125,28 @@ h1 {
           }  
     }
 
+  $breakpoint-phone: 600px;
+    @media (max-width: $breakpoint-phone) {
+        .rg-container {
+            padding: 2rem 1.25rem!important;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+        }
+
+        .rg-section-title {
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .rg-subtitle {
+            font-size: 1.3em;
+        }
+    }
+
+
+/* Same room for the sticky menu bar when following in-page links (#contacts etc.) */
+[id] {
+  scroll-margin-top: 70px;
+}

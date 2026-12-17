@@ -1,38 +1,59 @@
   .profile-image {
-    width: 450px;
-    height: 450px;
+    width: 340px;
+    height: 340px;
     border-radius: 50%;
     object-fit: cover;
   }
 
-  h1, h2 {
-    text-align: center;
-  }
-
   h1 {
-    margin: 0;
-  }
-
-  h2 {
-    font-style: italic;
+    text-align: center;
     margin: 0;
   }
 
   h4 {
     margin-top:1rem!important;
-    margin-bottom:3.5rem!important;
+    margin-bottom:0!important;
     font-weight:600!important;
   }
 
-  p{
-    text-align: right;
-    margin:0;
+  /* Full-width light beige band with the quote, under the menu bar */
+  .quote-band {
+    background-color: var(--rg-beige);
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1.5rem;
   }
-  
-  
+
+  /* Quote (same look as the old <h2> + <p>) */
+  .quote {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+
+    blockquote {
+      margin: 0;
+      font-size: 1.5em;
+      font-weight: bold;
+      font-style: italic;
+      text-align: center;
+    }
+
+    figcaption {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      text-align: right;
+    }
+  }
+
   .profile-text {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    margin-top: 1rem;
+  }
+
+  .cta {
+    margin-top: 1.75rem;
   }
 
   $breakpoint-tablet: 1367px;
@@ -41,4 +62,20 @@
         width: 300px!important;
         height: 300px!important;
     }
-}
+  }
+
+  $breakpoint-phone: 600px;
+  @media (max-width: $breakpoint-phone) {
+    .profile-image {
+        width: 240px!important;
+        height: 240px!important;
+    }
+
+    .quote-band {
+        padding: 1.25rem 1rem;
+    }
+
+    .quote blockquote {
+        font-size: 1.25em;
+    }
+  }

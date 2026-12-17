@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
-import {MenuItem} from 'primeng/api';
-import { ViewportScroller } from '@angular/common';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import { MenuItem } from 'primeng/api';
+import { ViewportScroller, isPlatformBrowser } from '@angular/common';
 
+const BOOKING_FORM_URL = 'https://forms.gle/RaHKvqjysMtBReD8A';
 
 @Component({
   selector: 'app-menubar',
@@ -9,66 +10,78 @@ import { ViewportScroller } from '@angular/common';
   styleUrl: './menubar.component.scss'
 })
 export class MenubarComponent {
-  public items: MenuItem[] | undefined;
-  public itemsResponsive: MenuItem[] | undefined;
-
-  ngOnInit() {
-      this.items = [
-      {
-          label: 'Início',
-          command: () => this.scroller.scrollToPosition([0,0])
-      },
-      {
-          label: 'Informações',
-          command: () => this.onScrollToAnchor("info")
-      },
-      {
-          label: 'Preços',
-          command: () => this.onScrollToAnchor("payment")
-      },
-      {
-          label: 'Formação',
-          command: () => this.onScrollToAnchor("studies")
-      },
-      {
-        label: 'Contactos',
-        command: () => this.onScrollToAnchor("contacts")
-      },
-      {
-        label: 'Agende uma consulta',
-        style: {'margin-left': 'auto'},
-        icon: 'pi pi-calendar-clock',
-        command: () => this.openWhatsapp()
-      }
-    ];
-
-    this.itemsResponsive = [
+  public readonly items: MenuItem[] = [
     {
-        label: 'Início',
-        style: {'padding': '2px'},
-        command: () => this.scroller.scrollToPosition([0,0])
+      label: 'Início',
+      command: () => this.scrollToTop()
+    },
+    {
+      label: 'Abordagem',
+      command: () => this.onScrollToAnchor('approach')
+    },
+    {
+      label: 'Informações',
+      command: () => this.onScrollToAnchor('info')
+    },
+    {
+      label: 'Condições',
+      command: () => this.onScrollToAnchor('payment')
+    },
+    {
+      label: 'Formação',
+      command: () => this.onScrollToAnchor('studies')
     },
     {
       label: 'Contactos',
-      command: () => this.onScrollToAnchor("contacts")
+      command: () => this.onScrollToAnchor('contacts')
     },
     {
-      label: 'Agendar',
-      style: {'margin-left': 'auto'},
+      label: 'Agende uma consulta',
+      style: { 'margin-left': 'auto' },
       icon: 'pi pi-calendar-clock',
-      command: () => this.openWhatsapp()
+      command: () => this.openBookingForm()
     }
   ];
 
+  public readonly itemsResponsive: MenuItem[] = [
+    {
+      label: 'Início',
+      style: { 'padding': '2px' },
+      command: () => this.scrollToTop()
+    },
+    {
+      label: 'Contactos',
+      command: () => this.onScrollToAnchor('contacts')
+    },
+    {
+      label: 'Agendar',
+      style: { 'margin-left': 'auto' },
+      icon: 'pi pi-calendar-clock',
+      command: () => this.openBookingForm()
+    }
+  ];
+
+  constructor(
+    private readonly scroller: ViewportScroller,
+    @Inject(PLATFORM_ID) private readonly platformId: object
+  ) {
+    // Leave room for the sticky menu bar so section titles aren't hidden under it
+    this.scroller.setOffset([0, 70]);
   }
 
-  constructor(private scroller: ViewportScroller) {}
-
-  onScrollToAnchor(id: string) {
-    this.scroller.scrollToAnchor(id)
+  scrollToTop(): void {
+    this.scroller.scrollToPosition([0, 0]);
   }
-   
-  openWhatsapp(){
-    window.open("https://forms.gle/RaHKvqjysMtBReD8A", "_blank");
+
+  onScrollToAnchor(id: string): void {
+    this.scroller.scrollToAnchor(id);
+  }
+
+  openBookingForm(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    // noopener/noreferrer: the opened page cannot access or redirect this tab
+    window.open(BOOKING_FORM_URL, '_blank', 'noopener,noreferrer');
   }
 }
